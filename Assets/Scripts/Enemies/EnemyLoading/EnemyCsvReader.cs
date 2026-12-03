@@ -4,16 +4,14 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Runtime.CompilerServices;
 
 public static class EnemyCsvReader
 {
     public static List<EnemyStats> Read(string filePath)
     {
         List<EnemyStats> enemies = new List<EnemyStats>();
-
-
-
-        StreamReader reader = new StreamReader(filePath);
+        using var reader = new StreamReader(filePath);
 
         reader.ReadLine(); // Skip the header line
 
@@ -27,7 +25,8 @@ public static class EnemyCsvReader
             }
 
             string[] collums = line.Split(',');
-
+            UnityEngine.Debug.LogWarning(line);
+            UnityEngine.Debug.LogWarning("collums:" + collums.Length);
             string enemyName = collums[0].Trim();
 
             float health = float.Parse(collums[1].Trim(), CultureInfo.InvariantCulture);
@@ -35,20 +34,19 @@ public static class EnemyCsvReader
             float damage = float.Parse(collums[3].Trim(), CultureInfo.InvariantCulture);
             float attackDistance = float.Parse(collums[4].Trim(), CultureInfo.InvariantCulture);
 
-            EnemyStats enemyStats = new EnemyStats(enemyName, health, speed, damage, attackDistance);
+            EnemyType enemyType = Enum.Parse<EnemyType>(collums[5]);
+
+            EnemyStats enemyStats = new EnemyStats(enemyType, enemyName, health, speed, damage, attackDistance);
             enemies.Add(enemyStats);
+
         }
 
         return enemies;
     }
 
-    List<EnemyStats> enemyStats = new List<EnemyStats>();
-
-    private void Awake()
-    {
-
-        enemyStats = EnemyCsvReader.Read("Assets/Resources/EnemyStats.csv");
-
-    }
+    
 
 }
+
+
+

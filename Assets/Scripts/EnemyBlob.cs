@@ -2,9 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class EnemyBlob : MonoBehaviour
+public class EnemyBlob : EnemyBase
 {
-     Transform playerTransform;
+     
      Transform enemytransform;
 
     float damage = 2f;
@@ -14,9 +14,10 @@ public class EnemyBlob : MonoBehaviour
     [SerializeField] private GameObject explosionEffect;
 
 
-    void Start()
+    protected override void Start()
     {
-        playerTransform = GameObject.Find("Player").GetComponent<Transform>();
+        base.Start();
+        
         enemytransform = this.gameObject.GetComponent<Transform>();
         healthRef = GameObject.Find("Player").GetComponent<PlayerHealth>();
 

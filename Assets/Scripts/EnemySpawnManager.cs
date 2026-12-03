@@ -3,6 +3,7 @@ using NUnit.Framework.Internal.Commands;
 using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
+using System.IO;
 
 public class EnemySpawnManager : MonoBehaviour
 {
@@ -10,15 +11,20 @@ public class EnemySpawnManager : MonoBehaviour
     [SerializeField] private float SpawnDelay;
     [SerializeField] private GameObject[] spawnpoints;
     private List<GameObject> enemies = new List<GameObject>();
+    List<EnemyStats> enemyStats = new List<EnemyStats>();
+
+    
     
     IEnumerator SpawnEnemies()
     {
+        
         while (true)
         {
             for (int i = 0; i < spawnpoints.Length; i++)
             {
                 if (spawnpoints[i] != null)
                 {
+                    
                     GameObject newestEnemy = Instantiate(enemy, spawnpoints[i].transform.position, spawnpoints[i].transform.rotation);
                     enemies.Add(newestEnemy);
                 }
@@ -27,9 +33,27 @@ public class EnemySpawnManager : MonoBehaviour
             }
         }
     }
+    private void Awake()
+    {
+        Debug.LogWarning("Awake called");
+        enemyDataMap.Clear();
+
+        string path = Path.Combine(Application.streamingAssetsPath, "EnemyStats.csv");
+        enemyStats = EnemyCsvReader.Read(path);
+
+        for (int i = 0; i < enemyStats.Count; i++)
+        {
+            enemyDataMap.Add(enemyStats[i].EnemyType, enemyStats[i]);
+        }
+
+
+
+    }
 
     void Start()
     {
+        
+
         Debug.Log("EnemySpawner STARTED");
         StartCoroutine(SpawnEnemies());
     }
@@ -54,10 +78,11 @@ public class EnemySpawnManager : MonoBehaviour
       
         
     }
-    
-        
-    
+
+
+    public static Dictionary<EnemyType, EnemyStats> enemyDataMap = new Dictionary<EnemyType, EnemyStats>();
+
 }
 
 
-   
+

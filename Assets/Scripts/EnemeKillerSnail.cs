@@ -2,19 +2,19 @@ using UnityEngine;
 using UnityEngine.AI;
 
 
-public class EnemeKillerSnale : MonoBehaviour
+public class EnemeKillerSnale : EnemyBase
 {
     NavMeshAgent agent;
-    private Transform playerTransform;
-    private PlayerHealth playerHealth;
-    [SerializeField] private float attackDistamce = 5f;
+    
+    
     private bool isIndomitable;
 
-    void Start()
+    protected override void Start()
     {
+        base.Start();
         agent = GetComponent<NavMeshAgent>();
-        playerTransform = GameObject.Find("Player").transform.GetComponent<Transform>();
-        playerHealth = GameObject.Find("Player").GetComponent<PlayerHealth>();
+        agent.speed = enemyMovementSpeed;
+        
         isIndomitable = GameObject.Find("Player").GetComponent<PlayerHealth>().isIndomitable;
 
     }
@@ -34,7 +34,7 @@ public class EnemeKillerSnale : MonoBehaviour
         agent.SetDestination(playerTransform.position);
         float distanceToPlayer = DistanceToTarget();
 
-        if (distanceToPlayer <= attackDistamce && isIndomitable == false)
+        if (distanceToPlayer <= enemyAttackDistance && isIndomitable == false)
         {
            agent.isStopped = true;
             playerHealth.currentHealth = 0;
