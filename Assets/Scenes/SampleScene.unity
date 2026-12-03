@@ -11534,7 +11534,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b943645c06333724ca134faf41ad88ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpManager
-  "powerUp\u0441ount": 000000000000000000000000
+  "powerUp\xF1ount": 000000000000000000000000
 --- !u!4 &1408277263
 Transform:
   m_ObjectHideFlags: 0
@@ -33560,7 +33560,7 @@ PrefabInstance:
       objectReference: {fileID: 1929360916}
     - target: {fileID: 3938352865353857154, guid: 036a5c17a45a4ae40ae730dde72b5ce1, type: 3}
       propertyPath: m_VersionIndex
-      value: 3900
+      value: 3909
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
