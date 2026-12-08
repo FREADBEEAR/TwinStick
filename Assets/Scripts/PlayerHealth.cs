@@ -28,6 +28,12 @@ public class PlayerHealth : MonoBehaviour
             currentHealth += Time.deltaTime;
         }
 
+        if (currentHealth <= 0)
+        {
+
+            Destroy(gameObject);
+
+        }
         
     }
     public void TakeDamage(float damage)

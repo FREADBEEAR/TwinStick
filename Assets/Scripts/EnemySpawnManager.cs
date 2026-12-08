@@ -27,6 +27,12 @@ public class EnemySpawnManager : MonoBehaviour
                     
                     GameObject newestEnemy = Instantiate(enemy, spawnpoints[i].transform.position, spawnpoints[i].transform.rotation);
                     enemies.Add(newestEnemy);
+
+                    if (enemies.Count >= 20)
+                    {
+                        Debug.Log("Too many enemies in the game! Stopping spawn.");
+                        yield break;
+                    }
                 }
 
                 yield return new WaitForSeconds(SpawnDelay);
@@ -68,11 +74,7 @@ public class EnemySpawnManager : MonoBehaviour
             {
                 enemies.RemoveAt(i);
             }
-            if (enemies.Count > 20)
-            {
-                Debug.Log("Too many enemies in the game! Stopping spawn.");
-                StopCoroutine(SpawnEnemies());
-            }
+            
         }
 
       

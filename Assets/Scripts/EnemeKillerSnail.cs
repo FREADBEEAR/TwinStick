@@ -5,6 +5,7 @@ using UnityEngine.AI;
 public class EnemeKillerSnale : EnemyBase
 {
     NavMeshAgent agent;
+
     
     
     private bool isIndomitable;
