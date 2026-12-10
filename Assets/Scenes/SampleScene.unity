@@ -485,6 +485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnManager
   enemy: {fileID: 5806092306387436195, guid: e752a98f80170c944beeb83c28bfef7d, type: 3}
+  spawningFinished: 0
   SpawnDelay: 2
   spawnpoints:
   - {fileID: 632468486}
@@ -1300,6 +1301,53 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f929c6196584a884e9bd746289c68fcd, type: 3}
+--- !u!1 &999353101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 999353103}
+  - component: {fileID: 999353102}
+  m_Layer: 0
+  m_Name: LevelManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &999353102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999353101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebc6d50aa0cf4544489dbecd8c93705a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
+  TotalEnemies: 0
+  TotalCollectables: 6
+  spawner: {fileID: 237459672}
+--- !u!4 &999353103
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999353101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.46364, y: 18.19524, z: 91.96435}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1002790527
 GameObject:
   m_ObjectHideFlags: 0
@@ -11534,7 +11582,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b943645c06333724ca134faf41ad88ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpManager
-  "powerUp\u0441ount": 000000000000000000000000
+  "powerUp\xF1ount": 000000000000000000000000
 --- !u!4 &1408277263
 Transform:
   m_ObjectHideFlags: 0
@@ -33890,3 +33938,4 @@ SceneRoots:
   - {fileID: 192651650}
   - {fileID: 1302580014}
   - {fileID: 889526004}
+  - {fileID: 999353103}
