@@ -30,7 +30,7 @@ public class EnemyBlob : EnemyBase
         distanceToPlayer = Vector3.Distance(playerTransform.position, enemytransform.position);
 
 
-        if (distanceToPlayer <= minimumDamageDistance)
+        if (distanceToPlayer <= minimumDamageDistance )
 
 
         {
@@ -46,6 +46,11 @@ public class EnemyBlob : EnemyBase
 
     public void TakeDamage(float damageAmount)
     {
-        healthRef.TakeDamage(damageAmount);
+        enemyHealth -= damageAmount;
+
+        if (enemyHealth <= 0)
+        {
+            GameObject.Destroy(enemytransform.gameObject);
+        }
     }
 }

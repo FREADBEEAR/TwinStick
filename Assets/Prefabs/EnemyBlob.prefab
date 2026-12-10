@@ -169,6 +169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 643a56f45b9dda04aa568b3d8c8041ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBlob
+  enemyType: 1
   minimumDamageDistance: 6
   healthRef: {fileID: 0}
   explosionEffect: {fileID: 8091718190535835479}

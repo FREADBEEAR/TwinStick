@@ -8,6 +8,9 @@ using System.IO;
 public class EnemySpawnManager : MonoBehaviour
 {
     [SerializeField] private GameObject enemy;
+    private int totalSpawned;
+    public bool spawningFinished;
+    public int AliveEnemyCount => enemies.Count;
     [SerializeField] private float SpawnDelay;
     [SerializeField] private GameObject[] spawnpoints;
     private List<GameObject> enemies = new List<GameObject>();
@@ -27,10 +30,12 @@ public class EnemySpawnManager : MonoBehaviour
                     
                     GameObject newestEnemy = Instantiate(enemy, spawnpoints[i].transform.position, spawnpoints[i].transform.rotation);
                     enemies.Add(newestEnemy);
+                    totalSpawned++;
 
-                    if (enemies.Count >= 20)
+                    if (totalSpawned >= 20)
                     {
                         Debug.Log("Too many enemies in the game! Stopping spawn.");
+                        spawningFinished = true;
                         yield break;
                     }
                 }
